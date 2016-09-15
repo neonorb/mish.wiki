@@ -31,7 +31,7 @@ x, y, z # a // bind many properties to one
 x # y.z // bind x to y.z (if either y or z changes, the binding will be re-evaluated)
 x # ~y.z // bind x to y.z, but y will not be a dependency
 x # ~(y + z) + a // put the tilde in front of parenthesis will do what you think
-x # 1 // any binding without dependencies will cause a warning, you should use equals (`=`) instead
+x # 1 // any binding without dependencies will cause a warning, you should use equals (=) instead
 
 variable = 5
 variable = 'message'
