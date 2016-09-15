@@ -1,6 +1,6 @@
 # Variables
 ```
-String str // declares a string variable with the default value (empty string)
+String str // declares a string variable with the default value (String.EMPTY)
 str = 'Hello, World!' // sets the value of the variable
 
 String str = 'Hello, World!' // creates and sets the value at the same time
