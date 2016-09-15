@@ -25,10 +25,10 @@ All properties used in a binding will be used as dependencies unless they are pr
 x # y // binds x to y
 x ## y // works bidirectional
 x # y + 1 // bind x to one more than y
-x ## y + 1 // compile-time error
+x ## y + 1 // works, but the inverse function needs to be available
 x, y, z # a // bind many properties to one
 
-x # y.z // bind x to y.z (if either y or z changes, the binding will be re-evaluated)
+x # y.z // bind x to y.z (if either y or z changes, the binding will be reevaluated)
 x # ~y.z // bind x to y.z, but y will not be a dependency
 x # ~(y + z) + a // put the tilde in front of parenthesis will do what you think
 x # 1 // any binding without dependencies will cause a warning, you should use equals (=) instead
@@ -41,7 +41,7 @@ str # 'binded string $x' // whenever variable changes, the binding is re-evaluat
 str # '$~x $y'
 str # '$~(x + y) $z'
 
-String str # otherString // declared and binds the variable at the same time
+String str # otherString // declare and bind the variable at the same time
 
 x -# // unbinds x
 x -## y // removes bidirectional binding
