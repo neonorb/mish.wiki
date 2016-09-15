@@ -27,15 +27,19 @@ x ## y // works bidirectional
 x # y + 1 // bind x to one more than y
 x ## y + 1 // compile-time error
 x, y, z # a // bind many properties to one
-x # 1 // any binding without dependencies will cause a warning, you should use equals (`=`) instead
 
 x # y.z // bind x to y.z (if either y or z changes, the binding will be re-evaluated)
 x # ~y.z // bind x to y.z, but y will not be a dependency
+x # ~(y + z) + a // put the tilde in front of parenthesis will do what you think
+x # 1 // any binding without dependencies will cause a warning, you should use equals (`=`) instead
 
 variable = 5
 variable = 'message'
-str = 'hello world $variable' // evaluates variable and sets str equal to it
-str # 'binded string $variable' // whenever variable changes, the binding is re-evaluated
+str = 'hello world $x' // evaluates variable and sets str equal to it
+str = 'hello world $(x + 1)' // evaluates the expression
+str # 'binded string $x' // whenever variable changes, the binding is re-evaluated
+str # '$~x $y'
+str # '$~(x + y) $z'
 
 String str # otherString // declared and binds the variable at the same time
 
