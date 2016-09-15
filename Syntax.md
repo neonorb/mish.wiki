@@ -112,7 +112,7 @@ option (x, y) [
     x<5 | y>10: { println('x is less than 5 and y is greater than 10') }
 ]
 
-str = option(y) [ // can be used as an expression
+str = option (y) [ // can be used as an expression
     1: { 'one' },
     2: { 'two' },
     3: { 'three' }
