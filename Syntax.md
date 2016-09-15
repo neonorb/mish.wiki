@@ -3,29 +3,44 @@
 String str // declares a string variable with the default value (String.UNDEFINED)
 str = 'Hello, World!' // sets the value of the variable
 
-String str = 'Hello, World!' // creates and sets the value at the same time
+String str = 'Hello, World!' // declares and sets the value at the same time
+```
+
+# Comments
+```
+-- Header --
+
+--
+Multi line comment. This is useful for documentation on a method or object.
+--
+
+// single line comment
+
+# commented.out(code) // creates a warning
 ```
 
 # Bindings
+All properties used in a binding will be used as dependencies unless they are prepended with a tilde (`~`). Attempting to set the value of a property while it is bound will cause a runtime error.
 ```
 x # y // binds x to y
 x ## y // works bidirectional
-x # y + 1 // compile time error as the expression doesn't evaluate to a property
-x # ~(y + 1) // binds x to one more than y (works for all operators)
+x # y + 1 // bind x to one more than y
 x ## y + 1 // compile-time error
 x, y, z # a // bind many properties to one
+x # 1 // any binding without dependencies will cause a warning, you should use equals (`=`) instead
 
-x # y.z // bind x to z contained in the current value of x
-x # y~z // bind x to the path of z (if y changes, x will be re-bound to the new value of z)
+x # y.z // bind x to y.z (if either y or z changes, the binding will be re-evaluated)
+x # ~y.z // bind x to y.z, but y will not be a dependency
 
 variable = 5
 variable = 'message'
 str = 'hello world $variable' // evaluates variable and sets str equal to it
 str # 'binded string $variable' // whenever variable changes, the binding is re-evaluated
 
-String str # otherString // creates and binds the variable at the same time
+String str # otherString // declared and binds the variable at the same time
 
 x -# // unbinds x
+x -## y // removes bidirectional binding
 ```
 
 # Listeners
@@ -40,4 +55,10 @@ x % (Type old, Type new) { // listens for changes to x and calls the function wi
 }
 
 x % { println(it) } // listens for changes to x and calls the function with the new value (because no parameters are specified, "it" will automatically be used)
+
+x -% listener // removes the listener specified from this property
+
+x %% { println(it) } // double `%` will cause the listener to be called immediately
+
+x + 1 % { println(it) } // listens to changes to this binding (with no intermediate property necessary)
 ```
