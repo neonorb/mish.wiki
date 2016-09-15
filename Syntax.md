@@ -17,3 +17,17 @@ str # 'binded string $variable' // whenever variable changes, the binding is re-
 
 x -# // unbinds x
 ```
+
+# Listeners
+```
+x % (Type new) { // listens for changes to x and calls the function with the new value
+    println(new)
+}
+
+x % (Type old, Type new) { // listens for changes to x and calls the function with the old and new values
+    println(old)
+    println(new)
+}
+
+x % { println(it) } // listens for changes to x and calls the function with the new value (because no parameters are specified, "it" will automatically be used)
+```
