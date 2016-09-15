@@ -66,3 +66,55 @@ x %% { println(it) } // double `%` will cause the listener to be called immediat
 
 x + 1 % { println(it) } // listens to changes to this binding (with no intermediate property necessary)
 ```
+
+# Loops
+```
+while (x) {
+    // this will execute as long as x evaluates to true
+}
+
+for (Integer x : [1..10]) {
+    println(x) // prints the numbers 1-10
+}
+
+for (Integer x : [0..10)) {
+    println(x) // prints the numbers 0-9
+}
+
+for (Type e : list) {
+    println(e) // prints each element in the list
+}
+
+for (Type e, Integer i : list) {
+    println('element: $e at index: $i') // prints the element and index of each element in the list
+}
+
+for (Type key, Type value : map) {
+    println('key: $key, value: $value') // prints the key and value of each element in the map
+}
+```
+
+# Control Flow
+```
+if (x) {
+    // executes if x evaluates to true
+}
+
+// only the first option that is true will execute
+option (x) [
+    1: { println('one') },
+    2 | 3: { println('two or three') },
+    4 & <5: { println('four and less than 5') }
+]
+
+option (x, y) [
+    x==1 & y==2: { println('x is 1 and y is 2') },
+    x<5 | y>10: { println('x is less than 5 and y is greater than 10') }
+]
+
+str = option(y) [ // can be used as an expression
+    1: { 'one' },
+    2: { 'two' },
+    3: { 'three' }
+]
+```
