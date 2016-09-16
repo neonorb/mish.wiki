@@ -63,7 +63,7 @@ x % { println(it) } // listens for changes to x and calls the function with the 
 
 x -% listener // removes the listener specified from this property
 
-x %% { println(it) } // double `%` will cause the listener to be called immediately
+x %% { println(it) } // double % will cause the listener to be called immediately
 
 x + 1 % { println(it) } // listens to changes to this binding (with no intermediate property necessary)
 ```
