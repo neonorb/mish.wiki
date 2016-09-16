@@ -35,9 +35,9 @@ x # 1 // any binding without dependencies will cause a warning, you should use e
 
 variable = 5
 variable = 'message'
-str = 'hello world $x' // evaluates variable and sets str equal to it
+str = 'hello world $x' // evaluates x and sets str equal to it
 str = 'hello world $(x + 1)' // evaluates the expression
-str # 'binded string $x' // whenever variable changes, the binding is re-evaluated
+str # 'binded string $x' // whenever x changes, the binding is re-evaluated
 str # '$~x $y'
 str # '$~(x + y) $z'
 
