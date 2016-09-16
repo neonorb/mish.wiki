@@ -95,6 +95,13 @@ for (Type key, Type value : map) {
 }
 ```
 
+# Booleans
+```
+Boolean b = y<5 | y==5 | y>5 // true when y is less than, equal to, or greater than 5
+Boolean b = y &= (<5 | ==5 | >5) // true when y is less than, equal to, or greater than 5
+Boolean b = str ~= /[\s\S]/ // true when y matches the regular expression (in this case it's always true)
+```
+
 # Control Flow
 ```
 if (x) {
