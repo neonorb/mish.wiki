@@ -30,6 +30,7 @@ x, y, z # a // bind many properties to one
 
 x # y.z // bind x to y.z (if either y or z changes, the binding will be reevaluated)
 x # ~y.z // bind x to y.z, but y will not be a dependency
+x # y.~z // y is not a dependency, this is a constant expression
 x # ~(y + z) + a // put the tilde in front of parenthesis will do what you think
 x # 1 // any binding without dependencies will cause a warning, you should use equals (=) instead
 
