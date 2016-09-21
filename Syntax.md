@@ -20,7 +20,7 @@ Multi line comment. This is useful for documentation on a method or object.
 ```
 
 # Bindings
-All properties used in a binding will be used as dependencies unless they are prepended with a tilde (`~`). Attempting to set the value of a property while it is bound will cause a runtime error.
+All properties used in a binding will be used as dependencies unless they are prepended with a tilde (`~`). Other reevaluations of the binding will continue to use the old value of tilde variables. Attempting to set the value of a property while it is bound will cause a runtime error.
 ```
 x # y // binds x to y
 x ## y // works bidirectional
@@ -39,8 +39,8 @@ variable = 'message'
 str = 'hello world $x' // evaluates x and sets str equal to it
 str = 'hello world $(x + 1)' // evaluates the expression
 str # 'binded string $x' // whenever x changes, the binding is re-evaluated
-str # '$~x $y'
-str # '$~(x + y) $z'
+str # '$~x $y' // x will be captured and will not change even if y does
+str # '$~(x + y) $z' // the expression will be captured and will not change even if z does
 
 String str # otherString // declare and bind the variable at the same time
 
