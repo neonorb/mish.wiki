@@ -47,6 +47,18 @@ String str # otherString // declare and bind the variable at the same time
 x -# // unbinds x
 x -## y // removes bidirectional binding
 ```
+Here are just some examples of tilde variables to confirm your understanding of them :)
+```
+Integer x = 10
+Integer y = 20
+String str # '$~x $y'
+
+assert str == '10 20'
+x = 11
+assert str == '10 20'
+y = 21
+assert str == '10 21'
+```
 
 # Listeners
 ```
