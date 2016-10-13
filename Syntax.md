@@ -19,6 +19,30 @@ Multi line comment. This is useful for documentation on a method or object.
 # commented.out(code) // creates a warning
 ```
 
+# Lists
+```
+Object[] list // creates a variable that holds a list of Objects
+list = Object[] // creates a new list
+
+list << Object(x:"hi") // adds a new Object to the list
+list[0].x = "hello" // index
+assert list[0].x == "hello"
+
+Object removed
+list[0] >> removed // removes the element at index 0 and stores it in a variable
+list << removed // add it back in so we can removed it
+list[0] >> // removes the element at index 0 without storing
+
+assert list.size == 0 // size property
+
+assert list.type == Object // get the type of the list
+
+Object[] list = MyObject[] 
+```
+
+# Maps
+Maps are very similar to lists.
+
 # Bindings
 All properties used in a binding will be used as dependencies unless they are prepended with a tilde (`~`). Other reevaluations of the binding will continue to use the old value of tilde variables. Attempting to set the value of a property while it is bound will cause a runtime error.
 ```
@@ -137,4 +161,14 @@ str = option (y) [ // can be used as an expression
     2: { 'two' },
     3: { 'three' }
 ]
+```
+
+# Properties
+```
+object MyObject {
+    Integer a(domain:[0..5]) = 0 // a must be between 0 and 5 inclusive
+    String b(length:(1..5)) = "hi" // b must have a length greater than 1, and less than 5
+    Object[] c(size:[0..infinity)) // c must have a size of 0 to infinity (the default)
+    Object[] d(size:[-1..5]) // compile-time error as -1 is out of bounds
+}
 ```
