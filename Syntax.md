@@ -163,6 +163,13 @@ str = option (y) [ // can be used as an expression
 ]
 ```
 
+# Objects
+```
+object MyObject : MySuperObject {
+    
+}
+```
+
 # Properties
 ```
 object MyObject {
@@ -173,21 +180,14 @@ object MyObject {
 }
 ```
 
-# Objects
-```
-object MyObject : MySuperObject {
-    
-}
-```
-
 # Worker
 ```
-object MyInputObject {
+immutable object MyInputObject {
     Integer a;
     Integer b;
 }
 
-object MyOutputObject {
+immutable object MyOutputObject {
     Integer c;
 }
 
