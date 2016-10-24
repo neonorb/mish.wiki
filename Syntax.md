@@ -204,7 +204,7 @@ MyWorker << MyInputObject( a = 5, b = 10 )
           % (MyOutputObject output) { print(output.c) }
 
 // local worker
-MyWorker localWorker = MyWorker()
+MyWorker localWorker = local MyWorker
 localWorker % (MyOutputObject output) { print(output.c) }
 localWorker << MyInputObject( a = 5, b = 10 )
 ```
