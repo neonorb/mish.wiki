@@ -183,12 +183,12 @@ object MyObject : MySuperObject {
 # Worker
 ```
 object MyInputObject {
-    int a;
-    int b;
+    Integer a;
+    Integer b;
 }
 
 object MyOutputObject {
-    int c;
+    Integer c;
 }
 
 worker<MyInputObject, MyOutputObject> MyWorker (MyInputObject input) {
