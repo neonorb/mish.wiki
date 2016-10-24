@@ -182,18 +182,18 @@ object MyObject {
 
 # Worker
 ```
-immutable object MyInputObject {
+object MyInputObject {
     Integer a;
     Integer b;
 }
 
-immutable object MyOutputObject {
+object MyOutputObject {
     Integer c;
 }
 
-worker<MyInputObject, MyOutputObject> MyWorker (MyInputObject input) {
+worker<immutable MyInputObject, immutable MyOutputObject> MyWorker (immutable MyInputObject input) {
     Integer result = intput.a + input.c
-    MyOutputObject output = MyOutputObject( c = result )
+    immutable MyOutputObject output = MyOutputObject( c = result )
     return output
 }
 
