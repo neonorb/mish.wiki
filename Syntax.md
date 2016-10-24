@@ -172,3 +172,39 @@ object MyObject {
     Object[] d(size:[-1..5]) // compile-time error as -1 is out of bounds
 }
 ```
+
+# Objects
+```
+object MyObject : MySuperObject {
+    
+}
+```
+
+# Worker
+```
+object MyInputObject {
+    int a;
+    int b;
+}
+
+object MyOutputObject {
+    int c;
+}
+
+worker<MyInputObject, MyOutputObject> MyWorker (MyInputObject input) {
+    Integer result = intput.a + input.c
+    MyOutputObject output = MyOutputObject( c = result )
+    return output
+}
+
+---- usage code ----
+
+// global worker
+MyWorker << MyInputObject( a = 5, b = 10 )
+          % (MyOutputObject output) { print(output.c) }
+
+// local worker
+MyWorker localWorker = MyWorker()
+localWorker % (MyOutputObject output) { print(output.c) }
+localWorker << MyInputObject( a = 5, b = 10 )
+```
