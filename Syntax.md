@@ -170,6 +170,14 @@ object MyObject : MySuperObject {
 }
 ```
 
+## Immutability & Constants
+```
+object MyMutableObject {} // declares a regular object
+immutable object MyImmutableObject {} // declares an immutable object, its properties are unable to be changed, and must be declared as immutable
+
+MyMutableObject mmo
+```
+
 # Properties
 ```
 object MyObject {
