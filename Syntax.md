@@ -67,23 +67,24 @@ my(commented.code)
 
 # Lists
 ```
-Object[] list ?? creates a variable that holds a list of Objects
-list = Object[] ?? creates a new list
+List<Object> list ?? creates a variable that holds a list of Objects
 
-list << Object(x:"hi") ?? adds a new Object to the list
-list[0].x = "hello" ?? index
-assert list[0].x == "hello"
+list << Object{ x='hi' } ?? adds a new Object to the list
+list[0].x = 'hello' ?? index
+assert list[0].x == 'hello'
 
-Object removed
 list[0] >> removed ?? removes the element at index 0 and stores it in a variable
-list << removed ?? add it back in so we can removed it
 list[0] >> ?? removes the element at index 0 without storing
 
 assert list.size == 0 ?? size property
 
-assert list.type == Object ?? get the type of the list
+List<Integer> list1
+List<Integer> list2
 
-Object[] list = MyObject[] 
+list1 << 5
+list2 = list1 ?? sets the contents of the lists equal, not the lists themselves. Use a binding to bind the contents
+list1[0] >>
+assert list2[0] == 5
 ```
 
 # Maps
@@ -147,7 +148,19 @@ assert str == '10 20'
 y = 21
 assert str == '10 21'
 
-Integer[] list1 = []
+List<Number> nums1
+List<Number> nums2
+nums1 ## nums2 ?? the content of both lists are bound to each other
+nums1 << 5
+assert nums2[0] == 5
+
+List<Number> nums
+List<Integer> ints
+nums ## ints // compile-time error, list types must be equal
+nums # ints // the contents of nums are bound to the contents of ints
+nums << 5 // runtime error, nums is bound to ints
+ints << 5
+assert nums[0] == 5
 ```
 
 # Listeners
