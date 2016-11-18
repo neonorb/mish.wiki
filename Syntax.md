@@ -49,11 +49,11 @@ assert !true == false
 
 # Comments
 ```
----- Header ----
+==== Header ====
 
-----
+====
 Multi line comment. This is useful for documentation on a method or object.
-----
+====
 
 ?? single line comment
 
