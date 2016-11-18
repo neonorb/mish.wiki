@@ -1,6 +1,6 @@
 # Variables
 ```
-String str | declares a string variable with the default value (String.UNDEFINED)
+String str ?? declares a string variable with the default value (String.UNDEFINED)
 str = 'Hello, World!' ?? sets the value of the variable
 
 String str = 'Hello, World!' ?? declares and sets the value at the same time
