@@ -6,24 +6,23 @@ str = 'Hello, World!' ?? sets the value of the variable
 String str = 'Hello, World!' ?? declares and sets the value at the same time
 ```
 
-# Literals & Primitive Types
-Primitive types should not be used, instead use the class variants. Primitive types are very unsafe and can cause crashes.
+# Literals
 ```
-__Void v = void
-__String s = 'text'
-__Integer i = 5 ?? decimal
-__Integer i = 0xF ?? hexadecimal
-__Integer i = 0b00001111 ?? binary
-__Integer i = 017 ?? octal
-__Integer i = 123_456_789 ?? makes bigger numbers easier to read
-__Integer i = 5k ?? thousand
-__Integer i = 5m ?? million
-__Integer i = 5g ?? billion
-__Integer i = 5t ?? trillion
-__Integer i = 5p ?? quadrillion
-__Integer i = 5e ?? quintillion
-__Integer i = 5z ?? sextillion
-__Integer i = 5y ?? septillion
+Void v = void
+String s = 'text'
+Integer i = 5 ?? decimal
+Integer i = 0xF ?? hexadecimal
+Integer i = 0b00001111 ?? binary
+Integer i = 017 ?? octal
+Integer i = 123_456_789 ?? makes bigger numbers easier to read
+Integer i = 5k ?? thousand
+Integer i = 5m ?? million
+Integer i = 5g ?? billion
+Integer i = 5t ?? trillion
+Integer i = 5p ?? quadrillion
+Integer i = 5e ?? quintillion
+Integer i = 5z ?? sextillion
+Integer i = 5y ?? septillion
 ```
 
 # Maths
