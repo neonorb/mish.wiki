@@ -63,6 +63,46 @@ commented.out(code)
 my(commented.code)
 -@ ?? also creates a warning
 ```
+# Functions
+Functions accept only one parameter.
+```
+function foo1 InputType arg -> ReturnType {
+    ReturnType ret = ...
+    return ret
+}
+
+?? calling
+InputType in = ...
+ReturnType ret = foo1 in
+```
+
+You may also use anonymous types in place of `ReturnType` or `InputType`.
+```
+function foo2 { Type a; Type b } arg -> { Type ra; Type rb } {
+    Type a = arg.a
+    Type b = arg.b
+    return { ra=a; rb=b }
+}
+
+?? calling
+( Type a=ra, Type b=rb ) = foo2 { a="hello"; b="world" }
+```
+
+Now of course, in the function, foo2, you must unpack the input object to do anything with it. This is undesired.
+
+To make this easier, you can use the tuple unpacking syntax (which surprisingly looks exactly like a regular C-style function.
+```
+function foo3 (Type a, Type b) -> { Type ra; Type rb } {
+    return { ra=a; rb=b }
+}
+
+?? calling
+( Type a=ra, Type b=rb ) = foo2 { a="hello"; b="world" }
+```
+You can also store references to functions like so:
+```
+Function<Input, Output> myFunction = foo2
+```
 
 # Lists
 ```
