@@ -112,8 +112,8 @@ Maps are very similar to lists.
 ```
 Map<Integer, String> map
 
-map["text"] << 5 // adds the entry 'text':5
-map["text"] = 10 // sets the value of the 'text' entry to 10
+map["text"] << 5 // adds the entry "text":5
+map["text"] = 10 // sets the value of the "text" entry to 10
 i = map["text"] >> // removes the entry and stores the value in i
 ```
 
@@ -256,20 +256,20 @@ if (x) {
 
 ?? only the first option that is true will execute
 option (x) [
-    1: { println('one') },
-    2 | 3: { println('two or three') },
-    4 & <5: { println('four and less than 5') }
+    1: { println("one") },
+    2 | 3: { println("two or three") },
+    4 & <5: { println("four and less than 5") }
 ]
 
 option (x, y) [
-    x==1 & y==2: { println('x is 1 and y is 2') },
-    x<5 | y>10: { println('x is less than 5 and y is greater than 10') }
+    x==1 & y==2: { println("x is 1 and y is 2") },
+    x<5 | y>10: { println("x is less than 5 and y is greater than 10") }
 ]
 
 str = option (y) [ ?? can be used as an expression
-    1: { 'one' },
-    2: { 'two' },
-    3: { 'three' }
+    1: { "one" },
+    2: { "two" },
+    3: { "three" }
 ]
 ```
 
