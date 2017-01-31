@@ -74,7 +74,7 @@ Function<InputType, ReturnType> foo1 = {
 
 ?? calling
 InputType in = ...
-ReturnType ret = foo1 @ in
+ReturnType ret = foo1 in
 ```
 You can also store references to functions like so:
 ```
