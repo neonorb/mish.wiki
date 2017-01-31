@@ -1,15 +1,15 @@
 # Variables
 ```
 String str ?? declares a string variable with the default value (String.UNDEFINED)
-str = 'Hello, World!' ?? sets the value of the variable
+str = "Hello, World!" ?? sets the value of the variable
 
-String str = 'Hello, World!' ?? declares and sets the value at the same time
+String str = "Hello, World!" ?? declares and sets the value at the same time
 ```
 
 # Literals
 ```
 Void v = void
-String s = 'text'
+String s = "text"
 Integer i = 5 ?? decimal
 Integer i = 0xF ?? hexadecimal
 Integer i = 0b00001111 ?? binary
@@ -89,9 +89,9 @@ Function<Void, Void> myFunction = ...
 ```
 List<Object> list ?? creates a variable that holds a list of Objects
 
-list << Object { x='hi' } ?? adds a new Object to the list
-list[0].x = 'hello' ?? index
-assert list[0].x == 'hello'
+list << Object { x="hi" } ?? adds a new Object to the list
+list[0].x = "hello" ?? index
+assert list[0].x == "hello"
 
 Object removed = list[0] >> ?? removes the element at index 0 and stores it in a variable
 list[0] >> ?? removes the element at index 0 without storing
@@ -112,9 +112,9 @@ Maps are very similar to lists.
 ```
 Map<Integer, String> map
 
-map['text'] << 5 // adds the entry 'text':5
-map['text'] = 10 // sets the value of the 'text' entry to 10
-i = map['text'] >> // removes the entry and stores the value in i
+map["text"] << 5 // adds the entry 'text':5
+map["text"] = 10 // sets the value of the 'text' entry to 10
+i = map["text"] >> // removes the entry and stores the value in i
 ```
 
 # Queue
@@ -157,12 +157,12 @@ x := ~(y + z) + a ?? put the tilde in front of parenthesis will do what you thin
 x := 1 ?? any binding without dependencies will cause a warning, you should use equals (=) instead
 
 variable = 5
-variable = 'message'
-str = 'hello world $x' ?? evaluates x and sets str equal to it
-str = 'hello world $(x + 1)' ?? evaluates the expression
-str := 'binded string $x' ?? whenever x changes, the binding is re-evaluated
-str := '$~x $y' ?? x will be captured and will not change even if y does
-str := '$~(x + y) $z' ?? the expression will be captured and will not change even if z does
+variable = "message"
+str = "hello world $x" ?? evaluates x and sets str equal to it
+str = "hello world $(x + 1)" ?? evaluates the expression
+str := "binded string $x" ?? whenever x changes, the binding is re-evaluated
+str := "$~x $y" ?? x will be captured and will not change even if y does
+str := "$~(x + y) $z? ?? the expression will be captured and will not change even if z does
 
 String str := otherString ?? declare and bind the variable at the same time
 
@@ -172,13 +172,13 @@ Here are just some examples of tilde variables to confirm your understanding of 
 ```
 Integer x = 10
 Integer y = 20
-String str := '$~x $y'
+String str := "$~x $y"
 
-assert str == '10 20'
+assert str == "10 20"
 x = 11
-assert str == '10 20'
+assert str == "10 20"
 y = 21
-assert str == '10 21'
+assert str == "10 21"
 
 List<Number> nums1
 List<Number> nums2
@@ -193,7 +193,7 @@ nums :=: ints ?? compile-time error, list types must be equal
 nums := ints ?? the contents of nums are bound to the contents of ints
 ints << 5
 assert nums[0] == 5
-nums << 5 // the binding is removed and the current contents of `nums` is appended a 5
+nums << 5 ?? the binding is removed and the current contents of `nums` is appended a 5
 ```
 
 # Listeners
@@ -202,7 +202,7 @@ Listeners are called immediately upon creation.
 x % { println @.new }
 x % { println @.old }
 
-x % { println @.init } // @.init is true when this is the first time calling the listener (old == default, new == current)
+x % { println @.init } ?? @.init is true when this is the first time calling the listener (old == default, new == current)
 
 x -% listener ?? removes the listener specified from this property
 
@@ -233,11 +233,11 @@ for (Type e : list) {
 }
 
 for (Type e, Integer i : list) {
-    println('element: $e at index: $i') ?? prints the element and index of each element in the list
+    println("element: $e at index: $i") ?? prints the element and index of each element in the list
 }
 
 for (Type key, Type value : map) {
-    println('key: $key, value: $value') ?? prints the key and value of each element in the map
+    println("key: $key, value: $value") ?? prints the key and value of each element in the map
 }
 ```
 
