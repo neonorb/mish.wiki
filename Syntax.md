@@ -96,7 +96,7 @@ assert list[0].x == 'hello'
 Object removed = list[0] >> ?? removes the element at index 0 and stores it in a variable
 list[0] >> ?? removes the element at index 0 without storing
 
-assert list.size == 0 ?? size property
+assert list.length == 0 ?? length property
 
 List<Integer> list1
 List<Integer> list2
