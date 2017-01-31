@@ -56,63 +56,44 @@ Multi line comment. This is useful for documentation on a method or object.
 
 ?? single line comment
 
-@commented.out(code) ?? creates a warning
+#commented.out(code) ?? creates a warning
 
-@-
+#--
 commented.out(code)
 my(commented.code)
--@ ?? also creates a warning
+--# ?? also creates a warning
 ```
 # Functions
 Functions accept only one parameter.
 ```
-function foo1 InputType arg -> ReturnType {
+Function<InputType, ReturnType> foo1 = {
+    InputType in = @
     ReturnType ret = ...
     return ret
 }
 
 ?? calling
 InputType in = ...
-ReturnType ret = foo1 in
-```
-
-You may also use anonymous types in place of `ReturnType` or `InputType`.
-```
-function foo2 { Type a; Type b } arg -> { Type ra; Type rb } {
-    Type a = arg.a
-    Type b = arg.b
-    return { ra=a; rb=b }
-}
-
-?? calling
-( Type a=ra, Type b=rb ) = foo2 { a="hello"; b="world" }
-```
-
-Now of course, in the function, foo2, you must unpack the input object to do anything with it. This is undesired.
-
-To make this easier, you can use the tuple unpacking syntax (which surprisingly looks exactly like a regular C-style function.
-```
-function foo3 (Type a, Type b) -> { Type ra; Type rb } {
-    return { ra=a; rb=b }
-}
-
-?? calling
-( Type a=ra, Type b=rb ) = foo2 { a="hello"; b="world" }
+ReturnType ret = foo1 @ in
 ```
 You can also store references to functions like so:
 ```
 Function<Input, Output> myFunction = foo2
+```
+For functions that do nothing, you can use the `Void` type:
+```
+Function<Void, Void> myFunction = ...
 ```
 
 # Lists
 ```
 List<Object> list ?? creates a variable that holds a list of Objects
 
-list << Object{ x='hi' } ?? adds a new Object to the list
+list << Object { x='hi' } ?? adds a new Object to the list
 list[0].x = 'hello' ?? index
 assert list[0].x == 'hello'
 
-list[0] >> removed ?? removes the element at index 0 and stores it in a variable
+Object removed = list[0] >> ?? removes the element at index 0 and stores it in a variable
 list[0] >> ?? removes the element at index 0 without storing
 
 assert list.size == 0 ?? size property
@@ -129,57 +110,69 @@ assert list2[0] == 5
 # Maps
 Maps are very similar to lists.
 ```
-Integer[String] map
-map = Integer[String]
+Map<Integer, String> map
 
 map['text'] << 5 // adds the entry 'text':5
 map['text'] = 10 // sets the value of the 'text' entry to 10
-map['text'] >> i // removes the entry and stores the value in i
+i = map['text'] >> // removes the entry and stores the value in i
 ```
 
 # Queue
 Queues are first in, first out.
 ```
+Queue<Integer> queue
+queue << 1
+queue << 2
+queue << 3
+Integer x = queue >> ?? 1
+Integer x = queue >> ?? 2
+Integer x = queue >> ?? 3
 ```
 
 # Stack
 Stacks are first in, last out.
 ```
+Stack<Integer> stack
+stack << 1
+stack << 2
+stack << 3
+Integer x = stack >> ?? 3
+Integer x = stack >> ?? 2
+Integer x = stack >> ?? 1
 ```
 
 # Bindings
 All properties used in a binding will be used as dependencies unless they are prepended with a tilde (`~`). Other reevaluations of the binding will continue to use the old value of tilde variables. Attempting to set the value of a property while it is bound will cause a runtime error.
 ```
-x # y ?? binds x to y
-x ## y ?? works bidirectional
-x # y + 1 ?? bind x to one more than y
-x ## y + 1 ?? works, but the inverse function needs to be available
-x, y, z # a ?? bind many properties to one
+x := y ?? binds x to y
+x :=: y ?? works bidirectional
+x := y + 1 ?? bind x to one more than y
+x :=: y + 1 ?? works, but the inverse function needs to be available
+x, y, z := a ?? bind many properties to one
 
-x # y.z ?? bind x to y.z (if either y or z changes, the binding will be reevaluated)
-x # ~y.z ?? bind x to y.z, but y will not be a dependency
-x # y.~z ?? y is not a dependency, this is a constant expression
-x # ~(y + z) + a ?? put the tilde in front of parenthesis will do what you think
-x # 1 ?? any binding without dependencies will cause a warning, you should use equals (=) instead
+x := y.z ?? bind x to y.z (if either y or z changes, the binding will be reevaluated)
+x := ~y.z ?? bind x to y.z, but y will not be a dependency
+x := y.~z ?? y is not a dependency, this is a constant expression
+x := ~(y + z) + a ?? put the tilde in front of parenthesis will do what you think
+x := 1 ?? any binding without dependencies will cause a warning, you should use equals (=) instead
 
 variable = 5
 variable = 'message'
 str = 'hello world $x' ?? evaluates x and sets str equal to it
 str = 'hello world $(x + 1)' ?? evaluates the expression
-str # 'binded string $x' ?? whenever x changes, the binding is re-evaluated
-str # '$~x $y' ?? x will be captured and will not change even if y does
-str # '$~(x + y) $z' ?? the expression will be captured and will not change even if z does
+str := 'binded string $x' ?? whenever x changes, the binding is re-evaluated
+str := '$~x $y' ?? x will be captured and will not change even if y does
+str := '$~(x + y) $z' ?? the expression will be captured and will not change even if z does
 
-String str # otherString ?? declare and bind the variable at the same time
+String str := otherString ?? declare and bind the variable at the same time
 
-x -# ?? unbinds x
-x -## y ?? removes bidirectional binding
+x = 0 ?? unbinds x
 ```
 Here are just some examples of tilde variables to confirm your understanding of them :)
 ```
 Integer x = 10
 Integer y = 20
-String str # '$~x $y'
+String str := '$~x $y'
 
 assert str == '10 20'
 x = 11
@@ -189,41 +182,40 @@ assert str == '10 21'
 
 List<Number> nums1
 List<Number> nums2
-nums1 ## nums2 ?? the content of both lists are bound to each other
+nums1 :=: nums2 ?? the content of both lists are bound to each other
 nums1 << 5
 assert nums2[0] == 5
 
 List<Number> nums
 List<Integer> ints
-nums ## ints // compile-time error, list types must be equal
-nums # ints // the contents of nums are bound to the contents of ints
-nums << 5 // runtime error, nums is bound to ints
+ints := nums ?? compile-time error, the right side must be a sub-type of the left
+nums :=: ints ?? compile-time error, list types must be equal
+nums := ints ?? the contents of nums are bound to the contents of ints
 ints << 5
 assert nums[0] == 5
+nums << 5 // the binding is removed and the current contents of `nums` is appended a 5
 ```
 
 # Listeners
+Listeners are called immediately upon creation.
 ```
-x % (Type new) { ?? listens for changes to x and calls the function with the new value
-    println(new)
-}
+x % { println @.new }
+x % { println @.old }
 
-x % (Type old, Type new) { ?? listens for changes to x and calls the function with the old and new values
-    println(old)
-    println(new)
-}
-
-x % { println(it) } ?? listens for changes to x and calls the function with the new value (because no parameters are specified, "it" will automatically be used)
+x % { println @.init } // @.init is true when this is the first time calling the listener (old == default, new == current)
 
 x -% listener ?? removes the listener specified from this property
 
 x %% { println(it) } ?? double % will cause the listener to be called immediately
 
-x + 1 % { println(it) } ?? listens to changes to this binding (with no intermediate property necessary)
+x + 1 % { println @ } ?? listens to changes to this binding (with no intermediate property necessary)
 ```
 
 # Loops
 ```
+loop {
+  ?? infinite loop, break with: 
+}
 while (x) {
     ?? this will execute as long as x evaluates to true
 }
