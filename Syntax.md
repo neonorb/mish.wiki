@@ -217,6 +217,7 @@ You can exit the loop at any time with `break`.
 loop {
   ?? infinite loop
 }
+
 loop x {
     ?? this will execute as long as x evaluates to true
 }
@@ -247,6 +248,11 @@ loop list {
 loop map {
     println "key: $@, value: $@@" ?? prints the value of each element in the map
 }
+
+Function<Void, Object> fn = {
+    println @
+}
+loop list fn
 ```
 
 # Booleans
