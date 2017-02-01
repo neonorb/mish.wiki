@@ -59,8 +59,8 @@ Multi line comment. This is useful for documentation on a method or object.
 #commented.out(code) ?? creates a warning
 
 #--
-commented.out(code)
-my(commented.code)
+commented.out code
+my commented.code
 --# ?? also creates a warning
 ```
 # Functions
@@ -162,7 +162,7 @@ str = "hello world $x" ?? evaluates x and sets str equal to it
 str = "hello world $(x + 1)" ?? evaluates the expression
 str := "binded string $x" ?? whenever x changes, the binding is re-evaluated
 str := "$~x $y" ?? x will be captured and will not change even if y does
-str := "$~(x + y) $z? ?? the expression will be captured and will not change even if z does
+str := "$~(x + y) $z" ?? the expression will be captured and will not change even if z does
 
 String str := otherString ?? declare and bind the variable at the same time
 
@@ -206,38 +206,46 @@ x % { println @.init } ?? @.init is true when this is the first time calling the
 
 x -% listener ?? removes the listener specified from this property
 
-x %% { println(it) } ?? double % will cause the listener to be called immediately
-
 x + 1 % { println @ } ?? listens to changes to this binding (with no intermediate property necessary)
+
+x, y, z % { ... } ?? listens to changes, there is no input
 ```
 
 # Loops
+You can exit the loop at any time with `break`.
 ```
 loop {
-  ?? infinite loop, break with: 
+  ?? infinite loop
 }
-while (x) {
+loop x {
     ?? this will execute as long as x evaluates to true
 }
 
-for (Integer x : [1..10]) {
-    println(x) ?? prints the numbers 1-10
+outer:
+loop true {
+    loop {
+        break outer ?? exits both loops
+    }
 }
 
-for (Integer x : [0..10)) {
-    println(x) ?? prints the numbers 0-9
+loop [1..10] {
+    println @ ?? prints the numbers 1-10
 }
 
-for (Type e : list) {
-    println(e) ?? prints each element in the list
+loop [0..10) {
+    println @ ?? prints the numbers 0-9
 }
 
-for (Type e, Integer i : list) {
-    println("element: $e at index: $i") ?? prints the element and index of each element in the list
+loop list {
+    println @ ?? prints each element in the list
 }
 
-for (Type key, Type value : map) {
-    println("key: $key, value: $value") ?? prints the key and value of each element in the map
+loop list {
+    println "element: $@ at index: $@@" ?? prints the element and index of each element in the list
+}
+
+loop map {
+    println "key: $@, value: $@@" ?? prints the value of each element in the map
 }
 ```
 
@@ -250,12 +258,12 @@ Boolean b = str ~= /[\s\S]/ ?? true when y matches the regular expression (in th
 
 # Control Flow
 ```
-if (x) {
+if x {
     ?? executes if x evaluates to true
 }
 
 ?? only the first option that is true will execute
-option (x) [
+option x [
     1: { println("one") },
     2 | 3: { println("two or three") },
     4 & <5: { println("four and less than 5") }
