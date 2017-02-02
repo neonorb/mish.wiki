@@ -208,7 +208,7 @@ x -% listener ?? removes the listener specified from this property
 
 x + 1 % { println @ } ?? listens to changes to this binding (with no intermediate property necessary)
 
-x, y, z % { ... } ?? listens to changes, there is no input
+x, y, z % { println "x, y, or z changed" } ?? listens to changes, there is no input
 ```
 
 # Loops
@@ -220,13 +220,6 @@ loop {
 
 loop x {
     ?? this will execute as long as x evaluates to true
-}
-
-outer:
-loop true {
-    loop {
-        break outer ?? exits both loops
-    }
 }
 
 loop [1..10] {
@@ -241,6 +234,11 @@ loop list {
     println @ ?? prints each element in the list
 }
 
+List<Integer> ints = [1, 2, 3, 4, 5]
+List<String> strings = loop ints {
+    return @ -> String
+}
+
 loop list {
     println "element: $@ at index: $@@" ?? prints the element and index of each element in the list
 }
@@ -253,6 +251,28 @@ Function<Void, Object> fn = {
     println @
 }
 loop list fn
+
+loop {
+    break ?? exits loop
+}
+
+BreakFunction<Void, Void> fn = {
+    break ?? using break requires custom function type
+}
+loop list fn
+
+loop outer {
+    loop {
+        break outer
+    }
+}
+
+BreakFunction<Void, Void> outer = {
+    loop {
+        break outer
+    }
+}
+loop outer
 ```
 
 # Booleans
@@ -270,17 +290,17 @@ if x {
 
 ?? only the first option that is true will execute
 option x [
-    1: { println("one") },
-    2 | 3: { println("two or three") },
-    4 & <5: { println("four and less than 5") }
+    1: { println "one" },
+    2 | 3: { println "two or three" },
+    4 & <5: { println "four and less than 5" }
 ]
 
-option (x, y) [
-    x==1 & y==2: { println("x is 1 and y is 2") },
-    x<5 | y>10: { println("x is less than 5 and y is greater than 10") }
+option [
+    x==1 & y==2: { println "x is 1 and y is 2" },
+    x<5 | y>10: { println "x is less than 5 and y is greater than 10" }
 ]
 
-str = option (y) [ ?? can be used as an expression
+str = option y [ ?? can be used as an expression
     1: { "one" },
     2: { "two" },
     3: { "three" }
@@ -307,8 +327,8 @@ MyMutableObject mmo
 object MyObject {
     Integer a(domain:[0..5]) = 0 ?? a must be between 0 and 5 inclusive
     String b(length:(1..5)) = "hi" ?? b must have a length greater than 1, and less than 5
-    Object[] c(size:[0..infinity)) ?? c must have a size of 0 to infinity (the default)
-    Object[] d(size:[-1..5]) ?? compile-time error as -1 is out of bounds
+    List<Object> c(length:[0..infinity)) ?? c must have a length of 0 to infinity (the default)
+    List<Object> d(size:[-1..5]) ?? compile-time error as -1 is out of bounds
 }
 ```
 
@@ -323,20 +343,20 @@ object MyOutputObject {
     Integer c;
 }
 
-worker<immutable MyInputObject, immutable MyOutputObject> MyWorker (immutable MyInputObject input) {
-    Integer result = intput.a + input.c
-    immutable MyOutputObject output = MyOutputObject( c = result )
+worker<immutable MyInputObject, immutable MyOutputObject> MyWorker {
+    Integer result = @.a + @.c
+    immutable MyOutputObject output = { c = result }
     return output
 }
 
 ---- usage code ----
 
 ?? global worker
-MyWorker << MyInputObject( a = 5, b = 10 )
-          % (MyOutputObject output) { print(output.c) }
+MyWorker << MyInputObject{ a = 5, b = 10 }
+          % { print @.c }
 
 ?? local worker
 MyWorker localWorker = local MyWorker
-localWorker % (MyOutputObject output) { print(output.c) }
-localWorker << MyInputObject( a = 5, b = 10 )
+localWorker % { print @.c }
+localWorker << { a = 5, b = 10 }
 ```
