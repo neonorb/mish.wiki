@@ -86,8 +86,11 @@ Function<Void, Void> myFunction = ...
 ```
 
 # Lists
+Lists are Sming objects. They cannot be copied from variable to variable, they exist only in the definition. Assigning one list to a variable does not change the variable, instead it calls the `setAllItems` function.
 ```
 List<Object> list ?? creates a variable that holds a list of Objects
+List<Object> list = [] ?? same as above
+list = [] ?? empties the list
 
 list << Object { x="hi" } ?? adds a new Object to the list
 list[0].x = "hello" ?? index
@@ -108,19 +111,21 @@ assert list2[0] == 5
 ```
 
 # Maps
-Maps are very similar to lists.
+Maps are very similar to lists. They are also Sming objects and cannot be referenced.
 ```
-Map<Integer, String> map
+Map<Integer, String> map ?? creates a map
+Map<Integer, String> map = [:] ?? same as above
+map = [:] ?? empties the map
 
-map["text"] << 5 // adds the entry "text":5
-map["text"] = 10 // sets the value of the "text" entry to 10
-i = map["text"] >> // removes the entry and stores the value in i
+map["text"] << 5 ?? adds the entry "text":5
+map["text"] = 10 ?? sets the value of the "text" entry to 10
+i = map["text"] >> ?? removes the entry and stores the value in i
 ```
 
 # Queue
-Queues are first in, first out.
+Queues are first in, first out. They are also Sming objects and cannot be referenced.
 ```
-Queue<Integer> queue
+Queue<Integer> queue = [] ?? you get the idea
 queue << 1
 queue << 2
 queue << 3
@@ -130,9 +135,9 @@ Integer x = queue >> ?? 3
 ```
 
 # Stack
-Stacks are first in, last out.
+Stacks are first in, last out. They are also Sming objects.
 ```
-Stack<Integer> stack
+Stack<Integer> stack = [] ?? yep
 stack << 1
 stack << 2
 stack << 3
