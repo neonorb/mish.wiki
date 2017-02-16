@@ -25,6 +25,21 @@ Integer i = 5z ?? sextillion
 Integer i = 5y ?? septillion
 ```
 
+# Strings
+```
+String hello = "Hello" ?? regular string
+String helloWorld = "$hello World!" ?? string interpolation
+String helloWorld = "$(helloWorld.substring [0..5))" ?? expression inside string interpolation
+String multiLine = -"
+|line 1
+|line 2
+"
+```
+Escape characters:
+* `\"` double quote
+* `\$` dollar sign
+* `\u00A7` §
+
 # Maths
 ```
 assert 3 + 3 == 6
@@ -56,12 +71,12 @@ Multi line comment. This is useful for documentation on a method or object.
 
 ?? single line comment
 
-#commented.out(code) ?? creates a warning
+#commented.out code ?? creates a warning
 
-#--
+#-
 commented.out code
 my commented.code
---# ?? also creates a warning
+-# ?? also creates a warning
 ```
 # Functions
 Functions accept only one parameter.
@@ -86,7 +101,7 @@ Function<Void, Void> myFunction = ...
 ```
 
 # Lists
-Lists are Sming objects. They cannot be copied from variable to variable, they exist only in the definition. Assigning one list to a variable does not change the variable, instead it calls the `setAllItems` function.
+Lists are Sming objects. They cannot be referenced from variable to variable, they exist only in the definition. Assigning one list to a variable does not change the variable, instead it calls the `setAllItems` function.
 ```
 List<Object> list ?? creates a variable that holds a list of Objects
 List<Object> list = [] ?? same as above
@@ -125,7 +140,7 @@ i = map["text"] >> ?? removes the entry and stores the value in i
 # Queue
 Queues are first in, first out. They are also Sming objects and cannot be referenced.
 ```
-Queue<Integer> queue = [] ?? you get the idea
+Queue<Integer> queue = []
 queue << 1
 queue << 2
 queue << 3
@@ -137,7 +152,7 @@ Integer x = queue >> ?? 3
 # Stack
 Stacks are first in, last out. They are also Sming objects.
 ```
-Stack<Integer> stack = [] ?? yep
+Stack<Integer> stack = []
 stack << 1
 stack << 2
 stack << 3
@@ -204,16 +219,16 @@ nums << 5 ?? the binding is removed and the current contents of `nums` is append
 # Listeners
 Listeners are called immediately upon creation.
 ```
-x % { println @.new }
-x % { println @.old }
+x % { print @.new }
+x % { print @.old }
 
-x % { println @.init } ?? @.init is true when this is the first time calling the listener (old == default, new == current)
+x % { print @.init } ?? @.init is true when this is the first time calling the listener (old == default, new == current)
 
 x -% listener ?? removes the listener specified from this property
 
-x + 1 % { println @ } ?? listens to changes to this binding (with no intermediate property necessary)
+x + 1 % { print @ } ?? listens to changes to this binding (with no intermediate property necessary)
 
-x, y, z % { println "x, y, or z changed" } ?? listens to changes, there is no input
+x, y, z % { print "x, y, or z changed" } ?? listens to changes, there is no input
 ```
 
 # Loops
@@ -228,15 +243,15 @@ loop x {
 }
 
 loop [1..10] {
-    println @ ?? prints the numbers 1-10
+    print @ ?? prints the numbers 1-10
 }
 
 loop [0..10) {
-    println @ ?? prints the numbers 0-9
+    print @ ?? prints the numbers 0-9
 }
 
 loop list {
-    println @ ?? prints each element in the list
+    print @ ?? prints each element in the list
 }
 
 List<Integer> ints = [1, 2, 3, 4, 5]
@@ -245,15 +260,15 @@ List<String> strings = loop ints {
 }
 
 loop list {
-    println "element: $@ at index: $@@" ?? prints the element and index of each element in the list
+    print "element: $@ at index: $@@" ?? prints the element and index of each element in the list
 }
 
 loop map {
-    println "key: $@, value: $@@" ?? prints the value of each element in the map
+    print "key: $@, value: $@@" ?? prints the value of each element in the map
 }
 
 Function<Void, Object> fn = {
-    println @
+    print @
 }
 loop list fn
 
@@ -266,9 +281,9 @@ BreakFunction<Void, Void> fn = {
 }
 loop list fn
 
-loop outer {
+loop outer:{ ?? labeled block
     loop {
-        break outer
+        break outer ?? labeled break
     }
 }
 
@@ -291,24 +306,37 @@ Boolean b = str ~= /[\s\S]/ ?? true when y matches the regular expression (in th
 ```
 if x {
     ?? executes if x evaluates to true
+} elseif y {
+    ?? executes if x == false & y == true
+} else {
+    ?? executes if x == false & y == false
 }
 
 ?? only the first option that is true will execute
+Integer x = ...
 option x [
-    1: { println "one" },
-    2 | 3: { println "two or three" },
-    4 & <5: { println "four and less than 5" }
+    1: { print "one" },
+    2 | 3: { print "two or three" },
+    4 & <5: { print "four and less than 5" }
+]
+
+?? each valid option will execute
+String str
+optionall str [
+    @.contains "Hello": { print "contains 'Hello'" },
+    @.contains "World": { print "contains 'World'" }
 ]
 
 option [
-    x==1 & y==2: { println "x is 1 and y is 2" },
-    x<5 | y>10: { println "x is less than 5 and y is greater than 10" }
+    x==1 & y==2: { print "x is 1 and y is 2" },
+    x<5 | y>10: { print "x is less than 5 and y is greater than 10" }
 ]
 
-str = option y [ ?? can be used as an expression
-    1: { "one" },
-    2: { "two" },
-    3: { "three" }
+Integer x = ...
+String str = option x [ ?? can be used as an expression
+    1: "one",
+    2: "two",
+    3: "three"
 ]
 ```
 
@@ -330,7 +358,7 @@ MyMutableObject mmo
 # Properties
 ```
 object MyObject {
-    Integer a(domain:[0..5]) = 0 ?? a must be between 0 and 5 inclusive
+    Integer a(range:[0..5]) = 0 ?? a must be between 0 and 5 inclusive
     String b(length:(1..5)) = "hi" ?? b must have a length greater than 1, and less than 5
     List<Object> c(length:[0..infinity)) ?? c must have a length of 0 to infinity (the default)
     List<Object> d(size:[-1..5]) ?? compile-time error as -1 is out of bounds
