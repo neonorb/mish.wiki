@@ -29,10 +29,10 @@ Integer i = 5y ?? septillion
 ```
 String hello = "Hello" ?? regular string
 String helloWorld = "$hello World!" ?? string interpolation
-String helloWorld = "$(helloWorld.substring [0..5))" ?? expression inside string interpolation
+String helloWorld = "$(helloWorld.substring [0..5)) World!" ?? expression inside string interpolation
 String multiLine = -"
-|line 1
-|line 2
+    |line 1
+    |line 2
 "
 ```
 Escape characters:
@@ -83,8 +83,8 @@ Functions accept only one parameter.
 ```
 Function<InputType, ReturnType> foo1 = {
     InputType in = @
-    ReturnType ret = ...
-    return ret
+    OutputType out = ...
+    return out
 }
 
 ?? calling
@@ -99,9 +99,29 @@ For functions that do nothing, you can use the `Void` type:
 ```
 Function<Void, Void> myFunction = ...
 ```
+## Lambda Functions
+Lambda Functions allow you to sort of create your own syntactical elements.
+```
+<IN, OUT> LambdaFunction<OUT, IN, Map<IN, OUT>> match = {
+    IN in = @0
+    Map<IN, OUT> map = @1
+    if IN == Function<?, ?> {
+        
+    }
+    return map[in]
+}
+
+Integer int = 2
+String str = match int [
+    0: "zero",
+    1: "one",
+    2: "two"
+]
+assert str == "two"
+```
 
 # Lists
-Lists are Sming objects. They cannot be referenced from variable to variable, they exist only in the definition. Assigning one list to a variable does not change the variable, instead it calls the `setAllItems` function.
+Lists are Sming objects. They cannot be referenced from variable to variable, they exist only in the definition. Assigning one list to a variable does not change the reference, instead it calls the `setAllItems` function.
 ```
 List<Object> list ?? creates a variable that holds a list of Objects
 List<Object> list = [] ?? same as above
