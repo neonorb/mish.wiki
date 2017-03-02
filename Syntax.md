@@ -33,7 +33,7 @@ String helloWorld = "$(helloWorld.substring [0..5)) World!" ?? expression inside
 String multiLine = -"
     |line 1
     |line 2
-"
+" ?? each line starts with a pipe (|), it is not included in the string
 ```
 Escape characters:
 * `\"` double quote
@@ -48,7 +48,7 @@ assert 3 ** 3 == 27
 
 assert 6 - 3 == 3
 assert 9 / 3 == 3
-assert 27 // 3 == 4
+assert 27 // 3 == 3
 
 assert true & true == true
 assert true & false == false
@@ -102,13 +102,15 @@ Function<Void, Void> myFunction = ...
 ## Lambda Functions
 Lambda Functions allow you to sort of create your own syntactical elements.
 ```
-<IN, OUT> LambdaFunction<OUT, IN, Map<IN, OUT>> match = {
-    IN in = @0
-    Map<IN, OUT> map = @1
-    if IN == Function<?, ?> {
-        
+<IN, OUT> LambdaFunction<OUT, IN, Map<IN, OUT|Function<OUT, Void>>> match = {
+    IN in = @.parameter
+    Map<IN, OUT> map = @.operation
+    OUT|Function<OUT, Void> mapping = map[in]
+    if mapping.type == Function<OUT, Void> {
+        return ((Function<OUT, Void>)mapping) {}
+    } else {
+        return (OUT)mapping
     }
-    return map[in]
 }
 
 Integer int = 2
@@ -334,7 +336,7 @@ if x {
 
 ?? only the first option that is true will execute
 Integer x = ...
-option x [
+match x [
     1: { print "one" },
     2 | 3: { print "two or three" },
     4 & <5: { print "four and less than 5" }
@@ -342,7 +344,7 @@ option x [
 
 ?? each valid option will execute
 String str
-optionall str [
+matchall str [
     @.contains "Hello": { print "contains 'Hello'" },
     @.contains "World": { print "contains 'World'" }
 ]
@@ -412,4 +414,14 @@ MyWorker << MyInputObject{ a = 5, b = 10 }
 MyWorker localWorker = local MyWorker
 localWorker % { print @.c }
 localWorker << { a = 5, b = 10 }
+```
+
+# Contracts
+Because Mish does not implement exceptions, instead it uses contracts to guarantee that no errors ever happen.
+```
+sming object List<T> {
+    contract ListContains {
+         T object
+    }
+}
 ```
