@@ -42,13 +42,13 @@ Escape characters:
 
 # Maths
 ```
-assert 3 + 3 == 6
-assert 3 * 3 == 9
-assert 3 ** 3 == 27
+assert 3 + 3 == 6 ?? addition
+assert 3 * 3 == 9 ?? multiplication
+assert 3 ** 3 == 27 ?? exponential
 
-assert 6 - 3 == 3
-assert 9 / 3 == 3
-assert 27 // 3 == 3
+assert 6 - 3 == 3 ?? subtraction
+assert 9 / 3 == 3 ?? division
+assert 27 // 3 == 3 ?? root
 
 assert true & true == true
 assert true & false == false
@@ -72,11 +72,18 @@ Multi line comment. This is useful for documentation on a method or object.
 ?? single line comment
 
 #commented.out code ?? creates a warning
-
+# FIXME remember to do this!
+```
+Sometimes, you want to comment out multiple lines of code:
+```
 #-
 commented.out code
 my commented.code
--# ?? also creates a warning
+-#
+
+#====
+Multi line warning. This is useful for documentation on a bug that needs to be fixed.
+#====
 ```
 # Functions
 Functions accept only one parameter.
