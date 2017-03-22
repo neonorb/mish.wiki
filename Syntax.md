@@ -8,7 +8,7 @@ String str = "Hello, World!" ?? declares and sets the value at the same time
 
 # Literals
 ```
-Void v = void
+Void v = VOID
 String s = "text"
 Integer i = 5 ?? decimal
 Integer i = 0xF ?? hexadecimal
@@ -83,20 +83,20 @@ my commented.code
 
 #====
 Multi line warning. This is useful for documentation on a bug that needs to be fixed.
-#====
+====#
 ```
 # Functions
 Functions accept only one parameter.
 ```
-Function<InputType, ReturnType> foo1 = {
-    InputType in = @
-    OutputType out = ...
+Function<Input, Output> foo1 = {
+    Input in = @
+    Output out = ...
     return out
 }
 
 ?? calling
-InputType in = ...
-ReturnType ret = foo1 in
+Input in = ...
+Output ret = foo1 in
 ```
 You can also store references to functions like so:
 ```
@@ -105,6 +105,7 @@ Function<Input, Output> myFunction = foo2
 For functions that do nothing, you can use the `Void` type:
 ```
 Function<Void, Void> myFunction = ...
+myFuncton VOID
 ```
 ## Lambda Functions
 Lambda Functions allow you to sort of create your own syntactical elements.
@@ -114,14 +115,14 @@ Lambda Functions allow you to sort of create your own syntactical elements.
     Map<IN, OUT> map = @.operation
     OUT|Function<OUT, Void> mapping = map[in]
     if mapping.type == Function<OUT, Void> {
-        return ((Function<OUT, Void>)mapping) {}
+        return ((Function<OUT, Void>)mapping) VOID
     } else {
         return (OUT)mapping
     }
 }
 
-Integer int = 2
-String str = match int [
+Integer x = 2
+String str = match x [
     0: "zero",
     1: "one",
     2: "two"
@@ -136,7 +137,7 @@ List<Object> list ?? creates a variable that holds a list of Objects
 List<Object> list = [] ?? same as above
 list = [] ?? empties the list
 
-list << Object { x="hi" } ?? adds a new Object to the list
+list << { x="hi" } ?? adds a new Object to the list
 list[0].x = "hello" ?? index
 assert list[0].x == "hello"
 
@@ -191,7 +192,7 @@ Integer x = stack >> ?? 1
 ```
 
 # Bindings
-All properties used in a binding will be used as dependencies unless they are prepended with a tilde (`~`). Other reevaluations of the binding will continue to use the old value of tilde variables. Attempting to set the value of a property while it is bound will cause a runtime error.
+All properties used in a binding will be used as dependencies unless they are prepended with a tilde (`~`). Other reevaluations of the binding will continue to use the old value of tilde variables. Setting the value of a property while it is bound will remove the binding and apply the new value.
 ```
 x := y ?? binds x to y
 x :=: y ?? works bidirectional
@@ -215,7 +216,7 @@ str := "$~(x + y) $z" ?? the expression will be captured and will not change eve
 
 String str := otherString ?? declare and bind the variable at the same time
 
-x = 0 ?? unbinds x
+x = 0 ?? unbinds x and sets x equal to zero
 ```
 Here are just some examples of tilde variables to confirm your understanding of them :)
 ```
@@ -283,17 +284,21 @@ loop list {
     print @ ?? prints each element in the list
 }
 
+loop map {
+    print @ ?? prints each value in the map
+}
+
 List<Integer> ints = [1, 2, 3, 4, 5]
 List<String> strings = loop ints {
     return @ -> String
 }
 
-loop list {
-    print "element: $@ at index: $@@" ?? prints the element and index of each element in the list
+xloop list {
+    print "element: $@.element at index: $@.index" ?? prints the element and index of each element in the list
 }
 
-loop map {
-    print "key: $@, value: $@@" ?? prints the value of each element in the map
+xloop map {
+    print "key: $@.key, value: $@.value" ?? prints the value of each element in the map
 }
 
 Function<Void, Object> fn = {
@@ -328,7 +333,7 @@ loop outer
 ```
 Boolean b = y<5 | y==5 | y>5 ?? true when y is less than, equal to, or greater than 5
 Boolean b = y &= (<5 | ==5 | >5) ?? true when y is less than, equal to, or greater than 5
-Boolean b = str ~= /[\s\S]/ ?? true when y matches the regular expression (in this case it's always true)
+Boolean b = str ~= /[\s\S]/ ?? true when y matches the regular expression
 ```
 
 # Control Flow
@@ -349,24 +354,27 @@ match x [
     4 & <5: { print "four and less than 5" }
 ]
 
+Integer x = ...
+String str = match x [ ?? can be used as an expression
+    1: "one",
+    2: "two",
+    3: "three"
+]
+
 ?? each valid option will execute
-String str
+String str = ...
 matchall str [
     @.contains "Hello": { print "contains 'Hello'" },
     @.contains "World": { print "contains 'World'" }
 ]
 
-option [
-    x==1 & y==2: { print "x is 1 and y is 2" },
-    x<5 | y>10: { print "x is less than 5 and y is greater than 10" }
+Integer x = 5
+List<String> strNums
+strNums = matchall x [
+    >0: "greater than 0",
+    <10: "less than 10"
 ]
-
-Integer x = ...
-String str = option x [ ?? can be used as an expression
-    1: "one",
-    2: "two",
-    3: "three"
-]
+assert strNums == ["greater than 0", "less than 10"]
 ```
 
 # Objects
@@ -379,9 +387,7 @@ object MyObject : MySuperObject {
 ## Immutability & Constants
 ```
 object MyMutableObject {} ?? declares a regular object
-immutable object MyImmutableObject {} ?? declares an immutable object, its properties are unable to be changed, and must be declared as immutable
-
-MyMutableObject mmo
+object MyImmutableObject(mutate:none) {} ?? declares an immutable object, its properties are unable to be changed, and must be declared as immutable
 ```
 
 # Properties
