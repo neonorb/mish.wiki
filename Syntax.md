@@ -30,7 +30,7 @@ def Integer i = 5y ?? septillion
 def String hello = "Hello" ?? regular string
 def String helloWorld = "$hello World!" ?? string interpolation
 def String helloWorld = "$(helloWorld.substring [0..5)) World!" ?? expression inside string interpolation
-def String multiLine = -"
+def String multiLine = |"
     |line 1
     |line 2
 " ?? each line starts with a pipe (|), it is not included in the string
