@@ -1,36 +1,36 @@
 # Variables
 ```
-String str ?? declares a string variable with the default value (String.UNDEFINED)
+def String str ?? declares a string variable with the default value (String.UNDEFINED)
 str = "Hello, World!" ?? sets the value of the variable
 
-String str = "Hello, World!" ?? declares and sets the value at the same time
+def String str = "Hello, World!" ?? declares and sets the value at the same time
 ```
 
 # Literals
 ```
-Void v = VOID
-String s = "text"
-Integer i = 5 ?? decimal
-Integer i = 0xF ?? hexadecimal
-Integer i = 0b00001111 ?? binary
-Integer i = 0o17 ?? octal
-Integer i = 123_456_789 ?? makes bigger numbers easier to read
-Integer i = 5k ?? thousand
-Integer i = 5m ?? million
-Integer i = 5g ?? billion
-Integer i = 5t ?? trillion
-Integer i = 5p ?? quadrillion
-Integer i = 5e ?? quintillion
-Integer i = 5z ?? sextillion
-Integer i = 5y ?? septillion
+def Void v = VOID
+def String s = "text"
+def Integer i = 5 ?? decimal
+def Integer i = 0xF ?? hexadecimal
+def Integer i = 0b00001111 ?? binary
+def Integer i = 0o17 ?? octal
+def Integer i = 123_456_789 ?? makes bigger numbers easier to read
+def Integer i = 5k ?? thousand
+def Integer i = 5m ?? million
+def Integer i = 5g ?? billion
+def Integer i = 5t ?? trillion
+def Integer i = 5p ?? quadrillion
+def Integer i = 5e ?? quintillion
+def Integer i = 5z ?? sextillion
+def Integer i = 5y ?? septillion
 ```
 
 # Strings
 ```
-String hello = "Hello" ?? regular string
-String helloWorld = "$hello World!" ?? string interpolation
-String helloWorld = "$(helloWorld.substring [0..5)) World!" ?? expression inside string interpolation
-String multiLine = -"
+def String hello = "Hello" ?? regular string
+def String helloWorld = "$hello World!" ?? string interpolation
+def String helloWorld = "$(helloWorld.substring [0..5)) World!" ?? expression inside string interpolation
+def String multiLine = -"
     |line 1
     |line 2
 " ?? each line starts with a pipe (|), it is not included in the string
@@ -88,66 +88,44 @@ Multi line warning. This is useful for documentation on a bug that needs to be f
 # Functions
 Functions accept only one parameter.
 ```
-Function<Input, Output> foo1 = {
+def Function<Input, Output> foo1 = {
     Input in = @
     Output out = ...
     return out
 }
 
 ?? calling
-Input in = ...
-Output ret = foo1 in
+def Input in = ...
+def Output ret = foo1 in
 ```
 You can also store references to functions like so:
 ```
-Function<Input, Output> myFunction = foo2
+def Function<Input, Output> myFunction = foo2
 ```
 For functions that do nothing, you can use the `Void` type:
 ```
-Function<Void, Void> myFunction = ...
+def Function<Void, Void> myFunction = ...
 myFuncton VOID
-```
-## Lambda Functions
-Lambda Functions allow you to sort of create your own syntactical elements.
-```
-<IN, OUT> LambdaFunction<OUT, IN, Map<IN, OUT|Function<OUT, Void>>> match = {
-    IN in = @.parameter
-    Map<IN, OUT> map = @.operation
-    OUT|Function<OUT, Void> mapping = map[in]
-    if mapping.type == Function<OUT, Void> {
-        return ((Function<OUT, Void>)mapping) VOID
-    } else {
-        return (OUT)mapping
-    }
-}
-
-Integer x = 2
-String str = match x [
-    0: "zero",
-    1: "one",
-    2: "two"
-]
-assert str == "two"
 ```
 
 # Lists
 Lists are Sming objects. They cannot be referenced from variable to variable, they exist only in the definition. Assigning one list to a variable does not change the reference, instead it calls the `setAllItems` function.
 ```
-List<Object> list ?? creates a variable that holds a list of Objects
-List<Object> list = [] ?? same as above
+def List<Object> list ?? creates a variable that holds a list of Objects
+def List<Object> list = [] ?? same as above
 list = [] ?? empties the list
 
 list << { x="hi" } ?? adds a new Object to the list
 list[0].x = "hello" ?? index
 assert list[0].x == "hello"
 
-Object removed = list[0] >> ?? removes the element at index 0 and stores it in a variable
+def Object removed = list[0] >> ?? removes the element at index 0 and stores it in a variable
 list[0] >> ?? removes the element at index 0 without storing
 
 assert list.length == 0 ?? length property
 
-List<Integer> list1
-List<Integer> list2
+def List<Integer> list1
+def List<Integer> list2
 
 list1 << 5
 list2 = list1 ?? sets the contents of the lists equal, not the lists themselves. Use a binding to bind the contents
@@ -158,8 +136,8 @@ assert list2[0] == 5
 # Maps
 Maps are very similar to lists. They are also Sming objects and cannot be referenced.
 ```
-Map<Integer, String> map ?? creates a map
-Map<Integer, String> map = [:] ?? same as above
+def Map<Integer, String> map ?? creates a map
+def Map<Integer, String> map = [:] ?? same as above
 map = [:] ?? empties the map
 
 map["text"] << 5 ?? adds the entry "text":5
@@ -170,25 +148,25 @@ i = map["text"] >> ?? removes the entry and stores the value in i
 # Queue
 Queues are first in, first out. They are also Sming objects and cannot be referenced.
 ```
-Queue<Integer> queue = []
+def Queue<Integer> queue = []
 queue << 1
 queue << 2
 queue << 3
-Integer x = queue >> ?? 1
-Integer x = queue >> ?? 2
-Integer x = queue >> ?? 3
+def Integer x = queue >> ?? 1
+def Integer x = queue >> ?? 2
+def Integer x = queue >> ?? 3
 ```
 
 # Stack
-Stacks are first in, last out. They are also Sming objects.
+def Stacks are first in, last out. They are also Sming objects.
 ```
-Stack<Integer> stack = []
+def Stack<Integer> stack = []
 stack << 1
 stack << 2
 stack << 3
-Integer x = stack >> ?? 3
-Integer x = stack >> ?? 2
-Integer x = stack >> ?? 1
+def Integer x = stack >> ?? 3
+def Integer x = stack >> ?? 2
+def Integer x = stack >> ?? 1
 ```
 
 # Bindings
@@ -214,15 +192,15 @@ str := "binded string $x" ?? whenever x changes, the binding is re-evaluated
 str := "$~x $y" ?? x will be captured and will not change even if y does
 str := "$~(x + y) $z" ?? the expression will be captured and will not change even if z does
 
-String str := otherString ?? declare and bind the variable at the same time
+def String str := otherString ?? declare and bind the variable at the same time
 
 x = 0 ?? unbinds x and sets x equal to zero
 ```
 Here are just some examples of tilde variables to confirm your understanding of them :)
 ```
-Integer x = 10
-Integer y = 20
-String str := "$~x $y"
+def Integer x = 10
+def Integer y = 20
+def String str := "$~x $y"
 
 assert str == "10 20"
 x = 11
@@ -230,14 +208,14 @@ assert str == "10 20"
 y = 21
 assert str == "10 21"
 
-List<Number> nums1
-List<Number> nums2
+def List<Number> nums1
+def List<Number> nums2
 nums1 :=: nums2 ?? the content of both lists are bound to each other
 nums1 << 5
 assert nums2[0] == 5
 
-List<Number> nums
-List<Integer> ints
+def List<Number> nums
+def List<Integer> ints
 ints := nums ?? compile-time error, the right side must be a sub-type of the left
 nums :=: ints ?? compile-time error, list types must be equal
 nums := ints ?? the contents of nums are bound to the contents of ints
@@ -288,8 +266,8 @@ loop map {
     print @ ?? prints each value in the map
 }
 
-List<Integer> ints = [1, 2, 3, 4, 5]
-List<String> strings = loop ints {
+def  List<Integer> ints = [1, 2, 3, 4, 5]
+def List<String> strings = loop ints {
     return @ -> String
 }
 
@@ -321,7 +299,7 @@ loop outer:{ ?? labeled block
     }
 }
 
-BreakFunction<Void, Void> outer = {
+def BreakFunction<Void, Void> outer = {
     loop {
         break outer
     }
@@ -331,9 +309,9 @@ loop outer
 
 # Booleans
 ```
-Boolean b = y<5 | y==5 | y>5 ?? true when y is less than, equal to, or greater than 5
-Boolean b = y &= (<5 | ==5 | >5) ?? true when y is less than, equal to, or greater than 5
-Boolean b = str ~= /[\s\S]/ ?? true when y matches the regular expression
+def Boolean b = y<5 | y==5 | y>5 ?? true when y is less than, equal to, or greater than 5
+def Boolean b = y &= (<5 | ==5 | >5) ?? true when y is less than, equal to, or greater than 5
+def  b = str ~= /[\s\S]/ ?? true when y matches the regular expression
 ```
 
 # Control Flow
@@ -347,29 +325,29 @@ if x {
 }
 
 ?? only the first option that is true will execute
-Integer x = ...
+def Integer x = ...
 match x [
     1: { print "one" },
     2 | 3: { print "two or three" },
     4 & <5: { print "four and less than 5" }
 ]
 
-Integer x = ...
-String str = match x [ ?? can be used as an expression
+def Integer x = ...
+def String str = match x [ ?? can be used as an expression
     1: "one",
     2: "two",
     3: "three"
 ]
 
 ?? each valid option will execute
-String str = ...
+def String str = ...
 matchall str [
     @.contains "Hello": { print "contains 'Hello'" },
     @.contains "World": { print "contains 'World'" }
 ]
 
-Integer x = 5
-List<String> strNums
+def Integer x = 5
+def List<String> strNums
 strNums = matchall x [
     >0: "greater than 0",
     <10: "less than 10"
